@@ -281,25 +281,25 @@ st.markdown("""
 # HELPER LOGO & FORMAT ANGKA
 # ============================================================
 def get_logo_html():
-    candidate_paths = [
-        "assets/logo_uksw.png",
-        "logo_uksw.png",
-        "assets/logo.png",
-        "logo.png"
-    ]
-    for path in candidate_paths:
+    valid_exts = (".png", ".jpg", ".jpeg", ".webp")
+    candidates = []
+    if os.path.isdir("assets"):
+        files_in_assets = sorted(os.listdir("assets"))
+        candidates += [os.path.join("assets", f) for f in files_in_assets if f.lower().endswith(valid_exts) and ("logo" in f.lower() or "uksw" in f.lower())]
+        candidates += [os.path.join("assets", f) for f in files_in_assets if f.lower().endswith(valid_exts)]
+    for f in sorted(os.listdir(".")):
+        if f.lower().endswith(valid_exts) and ("logo" in f.lower() or "uksw" in f.lower()):
+            candidates.append(f)
+
+    for path in candidates:
         if os.path.exists(path):
             with open(path, "rb") as img_file:
                 encoded = base64.b64encode(img_file.read()).decode()
-            return f'<img src="data:image/png;base64,{encoded}" class="hero-logo" alt="Logo UKSW"/>'
+            ext = path.lower().split(".")[-1]
+            mime = "jpeg" if ext in ("jpg", "jpeg") else ext
+            return f'<img src="data:image/{mime};base64,{encoded}" class="hero-logo" alt="Logo UKSW"/>'
 
-    # Fallback emblem SVG jika file logo belum ditambahkan
-    return """
-    <div class="hero-logo" style="display:flex;align-items:center;justify-content:center;
-         font-weight:800;color:#1b2f48;font-size:0.85rem;text-align:center;line-height:1.1;border:2px solid #2f667a;">
-        FSM<br>UKSW
-    </div>
-    """
+    return '<div class="hero-logo" style="display:flex;align-items:center;justify-content:center;font-weight:800;color:#1b2f48;font-size:0.85rem;text-align:center;line-height:1.1;border:2px solid #2f667a;">FSM<br>UKSW</div>'
 
 def fmt_pct_id(val):
     try:
@@ -313,19 +313,20 @@ def fmt_pct_id(val):
 # ============================================================
 # HEADER BANNER
 # ============================================================
-st.markdown(f"""
-<div class="hero-banner">
-    <div class="hero-inner">
-        {get_logo_html()}
-        <div>
-            <div class="hero-eyebrow">FSM UKSW · S2 SAINS DATA · MR446 MACHINE LEARNING</div>
-            <div class="hero-title">Heart Disease Machine Learning Research Dashboard</div>
-            <div class="hero-subtitle">Tugas Akhir Semester (TAS) · dari data, teori, eksperimen hingga aplikasi</div>
-            <div class="hero-identity">Hana Meisaria Retno Permataliyanti - 6320250057</div>
-        </div>
-    </div>
-</div>
-""", unsafe_allow_html=True)
+banner_html = (
+    '<div class="hero-banner">'
+    '<div class="hero-inner">'
+    f'{get_logo_html()}'
+    '<div>'
+    '<div class="hero-eyebrow">FSM UKSW · S2 SAINS DATA · MR446 MACHINE LEARNING</div>'
+    '<div class="hero-title">Heart Disease Machine Learning Research Dashboard</div>'
+    '<div class="hero-subtitle">Tugas Akhir Semester (TAS) · dari data, teori, eksperimen hingga aplikasi</div>'
+    '<div class="hero-identity">Hana Meisaria Retno Permataliyanti - 6320250057</div>'
+    '</div>'
+    '</div>'
+    '</div>'
+)
+st.markdown(banner_html, unsafe_allow_html=True)
 
 # ============================================================
 # LOAD ARTIFACTS & DATA (CACHING)
