@@ -1,0 +1,25 @@
+{
+  "logreg": {
+    "name": "Logistic Regression (L2, C=1)",
+    "role": "Primary \u2014 Interpretable",
+    "test_f1": 0.8852,
+    "test_auc": 0.96,
+    "test_pr_auc": 0.9463,
+    "gap": 0.066,
+    "train_time_s": 0.0506
+  },
+  "xgboost": {
+    "name": "XGBoost Tuned (depth=2, lr=0.1, n=400)",
+    "role": "Secondary \u2014 High Performance",
+    "test_f1": 0.9153,
+    "test_auc": 0.9459,
+    "test_pr_auc": null,
+    "gap": 0.0787,
+    "train_time_s": 0.8927
+  },
+  "wilcoxon": {
+    "stat": 1.0,
+    "p_value": 0.125,
+    "conclusion": "TIDAK BEDA SIGNIFIKAN"
+  }
+}
